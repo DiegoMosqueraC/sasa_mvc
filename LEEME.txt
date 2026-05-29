@@ -1,0 +1,107 @@
+================================================================
+  SASA v3.0 — Sistema de Solicitudes Académicas (MVC)
+  Arquitectura: Modelo - Vista - Controlador
+================================================================
+
+INSTALACIÓN (3 pasos)
+─────────────────────
+1. Copia la carpeta completa a tu servidor:
+     XAMPP   → C:\xampp\htdocs\sasa\
+     WAMP    → C:\wamp64\www\sasa\
+     Laragon → C:\laragon\www\sasa\
+
+2. Importa sasa_install.sql en phpMyAdmin
+   → http://localhost/phpmyadmin → Importar → sasa_install.sql
+
+3. Abre el instalador en tu navegador:
+   → http://localhost/sasa/instalar.php
+   → Verás ✅ verdes → haz clic en "Ir al Login"
+
+CREDENCIALES DEMO
+─────────────────
+  Administrador (Superadmin)
+    Usuario: admin | Contraseña: admin123
+
+  Estudiante
+    Usuario: 1098001 | Contraseña: est123
+    Otros:   1087342, 1093871, 1076543, 1065231
+
+ESTRUCTURA MVC
+──────────────
+  sasa/
+  ├── index.php               ← Front Controller (entrada única)
+  ├── instalar.php            ← Ejecutar una sola vez tras importar SQL
+  ├── sasa_install.sql        ← Base de datos completa con datos demo
+  ├── config/
+  │   └── database.php        ← Credenciales MySQL (editar si es necesario)
+  ├── core/
+  │   ├── Database.php        ← Conexión PDO singleton
+  │   ├── Controller.php      ← Clase base de controladores
+  │   ├── Model.php           ← Clase base de modelos
+  │   └── helpers.php         ← Funciones globales (url, redirect, h, etc.)
+  └── app/
+      ├── controllers/
+      │   ├── AuthController.php        ← Login / logout
+      │   ├── AdminController.php       ← Dashboard, solicitudes, estudiantes, admins
+      │   ├── EstudianteController.php  ← Portal, mis solicitudes, editar, nueva
+      │   ├── ReporteController.php     ← Estadísticas + exportar CSV
+      │   └── InstalController.php      ← Activación de contraseñas
+      ├── models/
+      │   ├── AuthModel.php        ← Autenticación
+      │   ├── SolicitudModel.php   ← CRUD de solicitudes
+      │   ├── EstudianteModel.php  ← CRUD de estudiantes
+      │   ├── AdminModel.php       ← CRUD de administradores
+      │   └── ReporteModel.php     ← Consultas de estadísticas
+      └── views/
+          ├── shared/
+          │   ├── layout_admin.php       ← Layout sidebar admin
+          │   └── layout_estudiante.php  ← Layout sidebar estudiante
+          ├── auth/
+          │   ├── login.php
+          │   └── instalar.php
+          ├── admin/
+          │   ├── dashboard.php
+          │   ├── solicitudes.php
+          │   ├── estudiantes.php
+          │   ├── admins.php        ← Solo superadmin
+          │   └── reportes.php
+          └── estudiante/
+              ├── dashboard.php
+              ├── nueva_solicitud.php
+              ├── mis_solicitudes.php
+              ├── editar_solicitud.php  ← Solo si estado es editable
+              └── ver_solicitud.php     ← Solo lectura (resuelta/rechazada)
+
+URLS DEL SISTEMA
+────────────────
+  Login:             index.php
+  Dashboard Admin:   index.php?c=Admin&a=dashboard
+  Solicitudes:       index.php?c=Admin&a=solicitudes
+  Estudiantes:       index.php?c=Admin&a=estudiantes
+  Administradores:   index.php?c=Admin&a=admins  (solo superadmin)
+  Reportes:          index.php?c=Reporte&a=index
+  Portal Estudiante: index.php?c=Estudiante&a=dashboard
+  Nueva Solicitud:   index.php?c=Estudiante&a=nuevaSolicitud
+  Mis Solicitudes:   index.php?c=Estudiante&a=misSolicitudes
+
+FUNCIONALIDADES
+───────────────
+  ✓ MVC puro en PHP sin frameworks
+  ✓ Sesiones PHP reales + bcrypt
+  ✓ Estudiante: crear, editar (solo pendiente/revisión), ver solicitudes
+  ✓ Solicitudes resueltas/rechazadas → solo lectura para el estudiante
+  ✓ Admin: gestionar solicitudes con cambio de estado y observación
+  ✓ Admin: CRUD completo de estudiantes (agregar, editar, desactivar)
+  ✓ Superadmin: CRUD de administradores (agregar, editar, desactivar)
+  ✓ Reportes reales desde BD: por tipo, sede, jornada, tendencia mensual
+  ✓ Exportar CSV real con filtros de fecha y estado
+  ✓ Diseño institucional con Tailwind + CSS + animaciones
+  ✓ Filtros en tiempo real en todas las tablas
+
+CONFIGURACIÓN BD (config/database.php)
+────────────────────────────────────────
+  define('DB_HOST', 'localhost');
+  define('DB_NAME', 'sasa_db');
+  define('DB_USER', 'root');
+  define('DB_PASS', '');   ← vacío en XAMPP por defecto
+================================================================
